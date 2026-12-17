@@ -1,0 +1,22 @@
+/* 3D view (Phase 3b). Plain layout; the design pass (Phase 4) restyles it with the rest of the app. */
+.v3d { max-width: 1400px; }
+.v3d-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 6px; }
+.v3d-bar label { display: inline-flex; gap: 6px; align-items: center; }
+.v3d-bar input[type=number] { width: 4.5em; }
+.v3d-bar input[type=range] { width: 180px; }
+.v3d-hm { min-width: 3em; font-variant-numeric: tabular-nums; }
+.v3d-sunline { margin: 2px 0 6px; font-weight: 600; }
+.v3d-stage { position: relative; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--canvas); min-height: 360px; touch-action: none; }
+.v3d-canvas { display: block; width: 100%; touch-action: none; }
+.v3d-canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.v3d-msg { padding: 24px; margin: 0; }
+.v3d-notes p { margin: 4px 0; }
+/* walking inside (Model and drawings, phase 2) */
+.v3d-walking .v3d-out { display: none; }
+.v3d-walkbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 4px 0 6px; }
+.v3d-walkbar label { display: inline-flex; gap: 6px; align-items: center; }
+.v3d-walkbar .v3d-help { flex-basis: 100%; margin: 0; }
+.v3d-where { margin: 0; font-weight: 600; }
+.v3d-fps { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; padding: 2px 8px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); font-variant-numeric: tabular-nums; font-size: 0.9em; pointer-events: none; }
+.v3d-joy { position: absolute; width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--line); background: color-mix(in srgb, var(--surface) 40%, transparent); pointer-events: none; }
+.v3d-joy::after { content: ''; position: absolute; left: 25px; top: 25px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); transform: translate(var(--jx, 0), var(--jy, 0)); }

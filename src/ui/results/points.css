@@ -1,0 +1,38 @@
+/* Points tab (Phase 7): the plan and the selected point side by side on a wide screen, one under the other on a phone;
+   the schedule turns into cards below 640 px. Drawings keep their own paper colours (white sheet, ink lines) in both skins. */
+.pt-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 12px; align-items: start; margin: 8px 0; }
+.pt-plan-wrap { border: 1px solid var(--line); border-radius: var(--r); background: var(--sheet); overflow: auto; max-height: 78vh; }
+.pt-plan-wrap svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.pt-plan-wrap [data-pt], .pt-plan-wrap [data-anchor] { cursor: grab; }
+.pt-hint { font-size: 12px; margin: 4px 0 0; }
+.pt-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pt-panel h3 { margin: 0 0 6px; font-size: 15px; }
+.pt-panel p { margin: 4px 0; }
+.pt-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; margin: 6px 0; }
+.pt-form label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.pt-form input { width: 7em; font: inherit; padding: 4px 6px; direction: ltr; }
+.pt-ok { color: var(--ink-3); }
+.pt-elev { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 8px; }
+.pt-wallsel { display: flex; flex-direction: column; gap: 2px; font-size: 13px; margin-bottom: 6px; }
+.pt-wallsel select { max-width: 100%; }
+.pt-elev-wrap { background: var(--sheet); border-radius: var(--r-sm); overflow: auto; }
+.pt-elev-wrap svg { display: block; width: 100%; height: auto; min-width: 320px; }
+.pt-floor { display: inline-flex; gap: 6px; align-items: center; margin: 4px 0; }
+.pt-sched [data-pt-row] { cursor: pointer; }
+.pt-sched tr.pt-row-sel { background: var(--accent-soft); }
+.pt-sched tr.pt-row-bad th, .pt-sched td.pt-flag { color: var(--verify); font-weight: 700; } /* a placement rule not met: shown, not an error */
+@media (max-width: 900px) { .pt-top { grid-template-columns: minmax(0, 1fr); } }
+/* phone: each schedule row a small card, each cell with its column name */
+@media (max-width: 640px) {
+  .pt-sched, .pt-sched tbody, .pt-sched th, .pt-sched td { display: block; width: auto; }
+  .pt-sched { min-width: 0; }
+  .pt-sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pt-sched tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; border: 1px solid var(--line); border-radius: var(--r); margin: 0 0 8px; padding: 4px 8px; background: var(--surface); }
+  .pt-sched tr > th { grid-column: 1 / -1; }
+  .pt-sched th, .pt-sched td { border: 0; padding: 2px 0; text-align: start; }
+  .pt-sched td.num { text-align: start; }
+  .pt-sched td:empty { display: none; }
+  .pt-sched td[data-l]::before { content: attr(data-l); display: block; color: var(--ink-3); font-size: 11px; }
+  .pt-plan-wrap { max-height: 70vh; }
+}
+@media print { .pt-hint, .pt-form, .pt-wallsel { display: none; } }

@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "home-planner-v4.schema.json",
+  "title": "مخطط بيتك v3 project file (schema version 4)",
+  "description": "Metres, 0.01 m. Every room is a polygon; ids link rooms, parts and openings. Cross-references (ids unique, partOf / opening.room on the same floor, edge index) are checked by src/core/model/validate.js.",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "wallH",
+    "floors"
+  ],
+  "properties": {
+    "format": {
+      "const": "home-planner"
+    },
+    "schemaVersion": {
+      "const": 4
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "importedFrom": {
+          "enum": [
+            "A",
+            "B",
+            "common",
+            "v4",
+            null
+          ]
+        },
+        "app": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        },
+        "modified": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "object",
+          "description": "Plan read from a photo with no written sizes: estimated = every size rests on a guessed scale; W, D = the overall size the reading assumed (m); basis = what the guess came from; confirmed = the one real length the owner set (what: width|depth|room, real m, k factor applied).",
+          "properties": { "estimated": { "type": "boolean" }, "W": { "type": "number" }, "D": { "type": "number" }, "basis": { "type": "string" }, "confirmed": { "type": "object" } }
+        },
+        "sheets": { "type": "array", "items": { "enum": ["plan", "elevation", "section", "roof"] }, "description": "The sheets a reading used." },
+        "facade": { "enum": ["plan-only", "elevations", "checked"], "description": "Where the outside windows came from: plan-only (a reading with no elevation sheet: widths, sills and heights not readable), elevations, or checked (the owner confirmed them)." }
+      }
+    },
+    "units": {
+      "const": "m"
+    },
+    "orientation": {
+      "type": "object",
+      "properties": {
+        "north": {
+          "type": "number",
+          "description": "degrees, plan-up = 0, clockwise"
+        }
+      }
+    },
+    "street": {
+      "enum": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ]
+    },
+    "party": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "fences": {
+      "type": "object",
+      "properties": {
+        "front": {
+          "type": "number",
+          "minimum": 0
+        },
+        "side": {
+          "type": "number",
+          "minimum": 0
+        },
+        "parapet": {
+          "type": "number",
+          "minimum": 0
+        },
+        "railing": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "wallH": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 8
+    },
+    "walls": {
+      "type": "object",
+      "description": "Wall thicknesses of a plan read from a drawing (m). With them, room areas are the clear floor between the wall faces: the outline is the outer face of the outside walls, a shared edge the centre line of the wall (src/core/geometry/clear.js). Without them, room polygons are the room areas.",
+      "required": ["ext", "int"],
+      "properties": { "ext": { "type": "number", "minimum": 0.05, "maximum": 0.6 }, "int": { "type": "number", "minimum": 0.05, "maximum": 0.6 } }
+    },
+    "site": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "plan-generator answers (old tool B); optional"
+    },
+    "climate": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "cityId": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "tz": {
+          "type": "number"
+        }
+      }
+    },
+    "assumptions": {
+      "type": "object",
+      "description": "only values the user changed, keyed by registry key (see docs/assumptions.md)",
+      "additionalProperties": true
+    },
+    "prices": {
+      "type": "object",
+      "description": "the user's own unit prices per quantity item key (no price is built into the tool)",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "maxLength": 12
+        }
+      },
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "pv": {
+      "type": "object"
+    },
+    "style": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "electrical": {
+      "type": "object",
+      "description": "Phase 7: points and furniture the user moved; Phase 4: the switch that works a light. Electrical values are in assumptions.",
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["face", "offset"],
+            "properties": { "face": { "type": "string" }, "offset": { "type": "number", "minimum": 0 }, "z": { "type": "number", "minimum": 0, "maximum": 10 } }
+          }
+        },
+        "furniture": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["face", "offset"],
+            "properties": { "face": { "type": "string" }, "offset": { "type": "number", "minimum": 0 } }
+          }
+        },
+        "lightSwitch": {
+          "type": "object",
+          "description": "Phase 4: light or strip id → id of the switch that works it (the user's choice; the tool's convention otherwise).",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "floors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/floor"
+      }
+    },
+    "calc": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "construction and equipment choices for the results (Phase 3a; optional, additive): wall, roof, interior, glass, film, curtain, shutters, acUnit, masonry, mixP, plasterMm",
+      "properties": {
+        "wall": {
+          "type": "string"
+        },
+        "roof": {
+          "type": "string"
+        },
+        "interior": {
+          "type": "string"
+        },
+        "glass": {
+          "type": "string"
+        },
+        "film": {
+          "type": "string"
+        },
+        "curtain": {
+          "type": "string"
+        },
+        "shutters": {
+          "type": "boolean"
+        },
+        "acUnit": {
+          "enum": [
+            "std",
+            "t3",
+            "inv"
+          ]
+        },
+        "masonry": {
+          "type": "string"
+        },
+        "mixP": {
+          "type": "number"
+        },
+        "plasterMm": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "floor": {
+      "type": "object",
+      "required": [
+        "name",
+        "rooms"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/room"
+          }
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        },
+        "h": { "type": "number", "minimum": 2, "maximum": 8, "description": "This floor's wall height (clear, floor surface to ceiling, m); without it the project's wallH applies. The storey pitch is h + the roof build-up's concrete slab." },
+        "extras": {
+          "type": "array",
+          "description": "Things outside the rooms that only the 3D draws: a slatted screen {type: screen, x1, y1, x2, y2, h, sill?} (it replaces the fence or parapet it stands on) and an outside stair {type: stair, x, y, w, d, rise, up: N|E|S|W, the side it climbs toward}.",
+          "items": { "type": "object", "required": ["type"], "properties": { "type": { "enum": ["screen", "stair"] } } }
+        },
+        "underlay": {
+          "type": "object"
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "poly"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "room",
+            "stairs",
+            "shaft",
+            "open",
+            "terrace",
+            "void"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "bed",
+            "living",
+            "majlis",
+            "dining",
+            "kitchen",
+            "office",
+            "bath",
+            "corridor",
+            "lobby",
+            "service",
+            "garage",
+            "stairs",
+            "pool",
+            "deck",
+            "lawn",
+            "planting",
+            "other"
+          ]
+        },
+        "rail": { "const": true, "description": "On a terrace or balcony: its open edges are see-through railings (qty.railHeight) instead of a solid parapet." },
+        "cover": { "const": true, "description": "On a terrace or balcony: a framed balcony, with a slab over it at the storey's top and side walls the storey's height on its open edges square to its front (drawing only: not in the quantities)." },
+        "poly": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "partOf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stair": {
+          "type": "object"
+        },
+        "thermal": {
+          "type": "object",
+          "properties": {
+            "cooled": {
+              "type": "boolean"
+            },
+            "occupants": {
+              "type": "number",
+              "minimum": 0
+            },
+            "equipmentW": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "role": {
+          "enum": [
+            "master",
+            "sitting",
+            "guestWC",
+            "maid",
+            "storage"
+          ],
+          "description": "Refines kind for plan checks and electrical rules: master (bed), sitting (living|majlis), guestWC (bath), maid (service), storage (service: laundry, store, dressing). Set at import from A/B names, editable."
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "room",
+        "edge",
+        "at",
+        "type",
+        "w",
+        "h",
+        "sill"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "room": {
+          "type": "string"
+        },
+        "edge": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "edge k runs from poly[k] to poly[k+1]"
+        },
+        "at": {
+          "type": "number",
+          "minimum": 0,
+          "description": "centre distance from poly[edge] along the edge"
+        },
+        "type": {
+          "enum": [
+            "window",
+            "door",
+            "opening"
+          ]
+        },
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sill": {
+          "type": "number",
+          "minimum": 0
+        },
+        "swing": {
+          "enum": [
+            1,
+            -1
+          ]
+        },
+        "rise": { "const": 2, "description": "A window whose glass rises through the floor above (beside a stair, over a hall): sill + h may reach this floor's wall, the slab and the wall above. Its glass is counted once, on this floor; the floor above must be a void or a stair at that spot (plan check)." },
+        "glazing": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

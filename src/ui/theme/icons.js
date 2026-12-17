@@ -1,0 +1,68 @@
+// One icon set for both skins (Phase 4b, from the design pass: docs/design/src/common/icons.js). 24 px grid, stroke only;
+// each skin sets the stroke width and line caps through tokens (--ic-stroke, --ic-cap). Decorative: aria-hidden, the
+// button carries the words.
+const I = {
+  "select": "<path d=\"M6 3.5l12.5 7.2-5.6 1.6-2.6 5.6z\"/><path d=\"M12.9 12.3l4.6 6.2\"/>",
+  "pan": "<path d=\"M12 3v18M3 12h18\"/><path d=\"M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5\"/>",
+  "rect": "<rect x=\"4.5\" y=\"5.5\" width=\"15\" height=\"13\"/><rect x=\"3\" y=\"4\" width=\"3\" height=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"18\" y=\"17\" width=\"3\" height=\"3\" fill=\"currentColor\" stroke=\"none\"/>",
+  "poly": "<path d=\"M4.5 9.5L10 4.5l9.5 3-2 12h-11z\"/><circle cx=\"10\" cy=\"4.5\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"17.5\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>",
+  "corners": "<path d=\"M5 20V9.5a5 5 0 0 1 5-5H20\"/><circle cx=\"5\" cy=\"4.5\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M5 4.5h0\" /><rect x=\"12\" y=\"3\" width=\"3\" height=\"3\"/>",
+  "door": "<path d=\"M2.5 20h4.5M17 20h4.5\"/><path d=\"M7 20V10\"/><path d=\"M7 10a10 10 0 0 1 10 10\"/>",
+  "window": "<path d=\"M2 12h3.5M18.5 12H22\"/><rect x=\"5.5\" y=\"9.5\" width=\"13\" height=\"5\"/><path d=\"M5.5 12h13\"/>",
+  "opening": "<path d=\"M2 12h5.5M16.5 12H22\"/><path d=\"M7.5 8v8M16.5 8v8\"/>",
+  "stairs": "<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\"/><path d=\"M6 7h12M6 11h12M6 15h12\"/><path d=\"M12 18.5V5.5M10 7.5l2-2 2 2\"/>",
+  "part": "<path d=\"M3.5 7.5h9v6h8v7h-17z\"/><path d=\"M17.5 3v7M14 6.5h7\"/>",
+  "undo": "<path d=\"M8.5 13.5L4 9l4.5-4.5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H10\"/>",
+  "redo": "<path d=\"M15.5 13.5L20 9l-4.5-4.5\"/><path d=\"M20 9H9.5a5.5 5.5 0 0 0 0 11H14\"/>",
+  "save": "<path d=\"M4.5 3.5h11.5l3.5 3.5v13.5h-15z\"/><path d=\"M8 3.5v5h7.5v-5\"/><rect x=\"8\" y=\"13\" width=\"8\" height=\"7.5\"/>",
+  "open": "<path d=\"M3 6.5h6.5l2 2.5H21v10.5H3z\"/><path d=\"M3 11h18\"/>",
+  "new": "<path d=\"M6 3h8.5L19 7.5V21H6z\"/><path d=\"M14 3v5h5\"/><path d=\"M12.5 11.5v6M9.5 14.5h6\"/>",
+  "zin": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.2 15.2L20.5 20.5M10.5 7.5v6M7.5 10.5h6\"/>",
+  "zout": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.2 15.2L20.5 20.5M7.5 10.5h6\"/>",
+  "fit": "<path d=\"M3.5 8.5v-5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\"/>",
+  "grid": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\"/><path d=\"M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17\"/>",
+  "snap": "<path d=\"M6 3.5v8.5a6 6 0 0 0 12 0V3.5\"/><path d=\"M6 8h4M14 8h4M10 3.5v8.5a2 2 0 0 0 4 0V3.5\"/>",
+  "floors": "<path d=\"M12 3.5l9 4.5-9 4.5L3 8z\"/><path d=\"M3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5\"/>",
+  "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8\"/>",
+  "moon": "<path d=\"M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z\"/>",
+  "chevL": "<path d=\"M14.5 5.5L8 12l6.5 6.5\"/>",
+  "chevR": "<path d=\"M9.5 5.5L16 12l-6.5 6.5\"/>",
+  "chevD": "<path d=\"M5.5 9.5L12 16l6.5-6.5\"/>",
+  "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>",
+  "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6\"/><circle cx=\"12\" cy=\"7.8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  "check": "<path d=\"M4.5 12.5l5 5L19.5 7\"/>",
+  "panel": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\"/><path d=\"M9 4.5v15\"/>",
+  "land": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"14\" stroke-dasharray=\"2.2 2\"/><path d=\"M6.5 3h11M6.5 1.8v2.4M17.5 1.8v2.4\"/><path d=\"M21 6.5v14M19.8 6.5h2.4M19.8 20.5h2.4\"/><path d=\"M10 20.5v-4h4v4\"/>",
+  "draw": "<path d=\"M3.5 20.5h6\"/><path d=\"M14.5 4.5l5 5L9 20H4v-5z\"/><path d=\"M12.5 6.5l5 5\"/>",
+  "photo": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"15\"/><path d=\"M7 8.5h5v4h4v3.5H7z\"/><path d=\"M12 12.5H7\"/><circle cx=\"17\" cy=\"8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  "paste": "<rect x=\"5.5\" y=\"5\" width=\"13\" height=\"16\"/><path d=\"M9 3.5h6v3H9z\"/><path d=\"M8.5 11h7M8.5 14.5h7M8.5 18h4\"/>",
+  "snow": "<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6\"/><path d=\"M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2\"/>",
+  "formula": "<path d=\"M17 4.5H6.5l6 7.5-6 7.5H17\"/>",
+  "list": "<path d=\"M8.5 6.5h12M8.5 12h12M8.5 17.5h12\"/><circle cx=\"4.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.5\" cy=\"12\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.5\" cy=\"17.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  "range": "<path d=\"M3.5 12h17M6.5 8v8M17.5 8v8\"/><rect x=\"10\" y=\"9.5\" width=\"4\" height=\"5\" fill=\"currentColor\" stroke=\"none\"/>",
+  "north": "<path d=\"M12 2.5l5 16-5-3.5-5 3.5z\"/>",
+  "plan": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\"/><path d=\"M3.5 11h8v9.5M11.5 3.5V7M15 11h5.5\"/>",
+  "results": "<path d=\"M4 20.5h16\"/><rect x=\"5.5\" y=\"11\" width=\"3\" height=\"7\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"12\"/><rect x=\"15.5\" y=\"13.5\" width=\"3\" height=\"4.5\"/>",
+  "file": "<path d=\"M6 3h8.5L19 7.5V21H6z\"/><path d=\"M14 3v5h5M9 13h7M9 16.5h5\"/>",
+  "site": "<path d=\"M3 19.5l5-12 5 6 3-3 5 9z\"/><path d=\"M3 19.5h18\"/>",
+  "keyboard": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\"/><path d=\"M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10\"/>",
+  "eye": "<path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "layers": "<path d=\"M4 7h16M4 12h16M4 17h10\"/>",
+  "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5\"/><circle cx=\"12\" cy=\"17\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  // added in Phase 4b (same grid and stroke rules)
+  "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>",
+  "home": "<path d=\"M4 11l8-7 8 7\"/><path d=\"M6 9.5V20h12V9.5\"/><path d=\"M10 20v-5h4v5\"/>",
+  "look": "<path d=\"M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1.2\"/><circle cx=\"10\" cy=\"7\" r=\"1.2\"/><circle cx=\"14.5\" cy=\"7\" r=\"1.2\"/>",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>",
+  "minus": "<path d=\"M5 12h14\"/>",
+  "plus": "<path d=\"M12 5v14M5 12h14\"/>",
+  "trash": "<path d=\"M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13\"/>",
+  "copy": "<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\"/><path d=\"M16 8V4H4v12h4\"/>",
+  "pencil": "<path d=\"M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z\"/><path d=\"M14 7l3 3\"/>",
+};
+export const ICONS = Object.freeze(Object.keys(I));
+/** Inline SVG markup of one icon. */
+export function icon(name, cls = '') {
+  const p = I[name]; if (!p) throw new Error('no icon ' + name);
+  return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
+}

@@ -1,0 +1,12 @@
+/* Update prompt of the web app (src/ui/update.js). Tokens only. */
+.hp-update { position: fixed; inset-inline: 12px; bottom: 12px; z-index: 60; display: flex; pointer-events: none; }
+.hp-update > * { pointer-events: auto; }
+.hp-update[data-collapsed="no"] { margin-inline: auto; max-width: 820px; pointer-events: auto; align-items: center; gap: 12px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--accent-line); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 10px 14px; }
+.hp-update p { margin: 0; line-height: 1.5; }
+.hp-update .hp-up-calc { color: var(--estimate); font-weight: 600; }
+.hp-update .hp-up-act { display: flex; gap: 8px; flex: none; }
+.hp-update[data-collapsed="yes"] { justify-content: flex-end; }
+.hp-up-chip { border-radius: var(--r-chip); background: var(--accent); color: var(--accent-ink); border: 0; padding: 6px 12px; font-weight: 600; box-shadow: var(--shadow-sm); }
+@media (max-width: 700px) { .hp-update[data-collapsed="no"] { flex-direction: column; align-items: stretch; } .hp-update .hp-up-act { justify-content: flex-end; } }
+@media print { .hp-update { display: none !important; } }

@@ -1,0 +1,49 @@
+/* Trace panel and traced numbers. Status colours carry a text mark too (never colour alone). */
+.tr-num { font: inherit; font-variant-numeric: tabular-nums; padding: 1px 6px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; cursor: pointer; color: inherit; text-decoration: underline dotted 1px; text-underline-offset: 3px; unicode-bidi: isolate; white-space: nowrap; }
+.tr-n { direction: ltr; unicode-bidi: isolate; }
+.tr-num:hover, .tr-num:focus-visible { border-color: var(--line); background: var(--surface-2); }
+.tr-st { display: inline-block; min-width: 1.3em; margin-inline-start: 4px; padding: 0 3px; border-radius: var(--r-sm); font-size: .78em; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; }
+.st-verify .tr-st, .tr-st.st-verify { background: var(--verify-soft); color: var(--verify); }
+.st-estimate .tr-st, .tr-st.st-estimate { background: var(--estimate-soft); color: var(--estimate); }
+.st-user .tr-st, .tr-st.st-user, .tr-st.st-input { background: var(--accent-soft); color: var(--ink); }
+.st-design-rule .tr-st, .tr-st.st-design-rule { background: var(--rule-soft); color: var(--rule); }
+.st-referenced .tr-st, .tr-st.st-referenced, .st-exact .tr-st, .tr-st.st-exact { background: var(--ref-soft); color: var(--ref); }
+/* chip = symbol + word, one shape for both skins (the symbol alone, with its word as a tip, sits next to table numbers) */
+.chip.st-verify { background: var(--verify-soft); color: var(--verify); }
+.chip.st-estimate { background: var(--estimate-soft); color: var(--estimate); }
+.chip.st-user, .chip.st-input { background: var(--accent-soft); color: var(--ink); }
+.chip.st-design-rule { background: var(--rule-soft); color: var(--rule); }
+.chip.st-referenced, .chip.st-exact { background: var(--ref-soft); color: var(--ref); }
+.chip .tr-st { margin: 0; padding: 0; min-width: 0; width: 1.35em; height: 1.35em; line-height: 1.35em; border-radius: 50%; background: currentColor; }
+.chip .tr-st { color: inherit; } .chip .tr-st { -webkit-text-fill-color: var(--surface); }
+.tr-panel { position: fixed; inset-block: 0; inset-inline-end: 0; width: min(560px, 100vw); background: var(--surface); border-inline-start: 1px solid var(--line); box-shadow: var(--shadow); z-index: 60; display: flex; flex-direction: column; }
+.tr-panel[hidden] { display: none; }
+.tr-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.tr-head h2 { flex: 1; margin: 0; font-size: 16px; }
+.tr-close { font-size: 20px; line-height: 1; padding: 2px 10px; }
+.tr-body { overflow: auto; padding: 10px 14px 24px; }
+.tr-value { font-size: 22px; font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tr-stword { font-size: 14px; font-weight: 600; }
+.tr-body h3 { font-size: 14px; margin: 16px 0 4px; color: var(--ink-3); text-transform: none; }
+.tr-expr { font-family: var(--font-code); font-size: 13px; background: var(--surface-2); padding: 8px; border-radius: var(--r-sm); white-space: pre-wrap; }
+.tr-ref, .tr-source { font-size: 12px; color: var(--ink-3); }
+.tr-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tr-tab th, .tr-tab td { overflow-wrap: anywhere; border: 0; border-bottom: 1px solid var(--line); padding: 5px 4px; vertical-align: top; text-align: start; background: none; }
+.tr-tab th { font-weight: 600; width: 38%; }
+.tr-name { font-weight: 500; }
+.tr-verify { margin-top: 3px; font-size: 12px; color: var(--verify); }
+.tr-range { background: var(--estimate-soft); border: 1px solid var(--estimate); border-radius: var(--r); padding: 6px 10px; margin: 8px 0; }
+.tr-range h3 { margin-top: 2px; }
+.tr-warn { background: var(--verify-soft); border-radius: var(--r); padding: 4px 10px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+@media print { .tr-panel { display: none !important; } .tr-num { text-decoration: none; } }
+.tr-varied { margin: 0; padding-inline-start: 1.1em; } .tr-varied li { margin: 2px 0; }
+/* structured values (Phase 4a): lists and small tables instead of raw data */
+.tr-struct .rd-list { margin: 0; padding-inline-start: 1.2em; }
+.tr-struct .rd-table { border-collapse: collapse; font-size: 0.9em; }
+.tr-struct .rd-table td { padding: 1px 6px; border: 1px solid var(--line); text-align: end; }
+/* one status line per card or table for the unconfirmed values every number in it shares (Phase 6b) */
+.st-shared { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 6px; line-height: 1.5; }
+.st-shared .tr-st { margin-inline-end: 4px; }
+.st-shared-list bdi { white-space: nowrap; }
+.tr-num .tr-st[hidden] { display: none; }

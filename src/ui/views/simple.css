@@ -1,0 +1,60 @@
+/* Simple mode start (Phase 4b): "How do you want to start?" The three questions are the suggested card; drawing by
+   hand, a plan from a photo and opening a file are the other cards. Tokens only, so both skins share it. */
+.sm { max-width: 1120px; margin: 0 auto; padding: 18px 16px 24px; }
+.sm-hero { font-size: var(--fs-num); line-height: var(--lh-num); margin: 8px 0 4px; }
+.sm-lead { margin: 0 0 18px; font-size: var(--fs-body); }
+.sm-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: var(--pane-gap, 16px); align-items: start; }
+:root[data-skin='d1'] .sm-grid { gap: 12px; }
+.sm-alt { display: grid; gap: 12px; }
+.sm-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--card-shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+:root[data-skin='d1'] .sm-card { border-color: var(--line-strong); }
+.sm-main { border-color: var(--accent-line); }
+:root[data-skin='d1'] .sm-main { border-top: 3px solid var(--accent); }
+.sm-card-h { display: flex; align-items: flex-start; gap: 12px; }
+.sm-card-h > span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.sm-card-h b { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.sm-card-h small { color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.sm-ic { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--r); background: var(--accent-soft); color: var(--accent); }
+.sm-ic .ic { width: 24px; height: 24px; }
+.sm-tag { flex: none; font-size: var(--fs-cap); font-weight: 700; padding: 0 10px; line-height: 22px; border-radius: var(--r-chip); background: var(--accent); color: var(--accent-ink); }
+.sm-card > button { align-self: flex-start; }
+[dir=ltr] .sm-dir { transform: scaleX(-1); }
+.sm-form fieldset { margin: 0; border: 0; border-top: var(--sep); border-radius: 0; padding: 10px 0 0; }
+.sm-form legend { padding: 0; float: inline-start; width: 100%; margin-bottom: 2px; }
+.sm-form fieldset > .note { margin: 0 0 6px; clear: both; }
+.sm-f { display: inline-flex; flex-direction: column; gap: 4px; margin-inline-end: 16px; font-size: var(--fs-sm); color: var(--ink-2); }
+.sm-f input, .sm-f select { min-width: 9em; min-height: var(--ctl-h); font-size: var(--fs-body); }
+.sm-err:empty { display: none; }
+#sm-make { min-height: var(--ctl-h); padding: 0 22px; font-size: var(--fs-body); }
+.sm-out:not(:empty) { margin-top: 18px; }
+.sm .res-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .sm-grid { grid-template-columns: minmax(0, 1fr); } .sm-hero { font-size: var(--fs-h2); line-height: var(--lh-h2); } }
+/* Phase 6b review: numbers of the current plan while the answers were changed (not drawn again yet) */
+.sm-out.sm-stale .res-cards { opacity: .45; filter: grayscale(1); }
+.sm-changes ul { margin: 6px 0 0; padding-inline-start: 20px; }
+.sm-why { color: var(--ink-2); }
+/* Start screen with the plan drawing switched off (start.js): plot and city, then the photo path in numbered steps */
+.st-plot { margin-bottom: 18px; }
+.st-plot-f { align-items: flex-start; gap: 0; }
+.st-wd { display: contents; }
+.st-h { font-size: var(--fs-h3); line-height: var(--lh-h3); margin: 0 0 10px; }
+.st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: none; }
+.st-step { border-top: var(--sep); padding-top: 12px; display: grid; gap: 6px; }
+.st-step:first-child { border-top: 0; padding-top: 0; }
+.st-step-h { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-body); line-height: var(--lh-h3); }
+.st-step-h:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-n { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: var(--fs-sm); font-weight: 700; }
+.st-step > :not(.st-step-h) { margin-inline-start: 36px; }
+.st-step .note { margin: 0; }
+.st-list { margin: 0; padding-inline-start: 20px; display: grid; gap: 2px; font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.st-step textarea { width: 100%; box-sizing: border-box; font-size: var(--fs-sm); }
+.st-prompt summary { cursor: pointer; font-size: var(--fs-sm); }
+.st-prompt textarea { margin-top: 6px; }
+.st-must { margin: 0; }
+.st-ex-list { display: grid; gap: 8px; }
+.st-ex-list button { text-align: start; }
+.st-next { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-lg); padding: 14px 16px; }
+.st-next h3 { margin: 0 0 4px; font-size: var(--fs-h3); }
+.st-next p { margin: 0; }
+.st-exnote { margin-bottom: 10px; }
+@media (max-width: 560px) { .st-step > :not(.st-step-h) { margin-inline-start: 0; } .sm-f input, .sm-f select { min-width: 7em; } }

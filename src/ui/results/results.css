@@ -1,0 +1,30 @@
+/* Results view: tab row, choices, cards, tables. */
+.res-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+.res-tabs [role=tab] { padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-seg); background: var(--surface); cursor: pointer; font: inherit; }
+.res-tabs [role=tab][aria-selected=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.res-settings { border: 1px solid var(--line); border-radius: var(--r); padding: 6px 10px; margin-bottom: 8px; background: var(--surface); }
+.res-settings summary { cursor: pointer; font-weight: 600; }
+.res-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin-top: 8px; }
+.res-set { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.res-set.res-check { flex-direction: row; align-items: center; gap: 6px; }
+.res-assumed { font-style: normal; font-size: 11px; padding: 0 5px; border-radius: var(--r-sm); background: var(--estimate-soft); color: var(--estimate); }
+.res-legend { font-size: 12px; }
+.res-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+.res-card { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; background: var(--surface); }
+.res-card-h { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.res-big { font-size: 22px; font-weight: 700; margin: 4px 0; }
+.res-block { border: 2px solid var(--estimate); background: var(--estimate-soft); border-radius: var(--r); padding: 8px 14px; margin: 10px 0; }
+.res-block h3 { margin: 4px 0; font-size: 16px; color: var(--estimate); }
+.res-band { font-size: 22px; font-weight: 700; margin: 4px 0; }
+.res-warn { border-inline-start: 4px solid var(--estimate); background: var(--estimate-soft); padding: 6px 10px; margin: 6px 0; }
+.res-scroll { overflow-x: auto; max-width: 100%; }
+.res-tab { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+.res-tab th, .res-tab td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.res-tab thead th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+.res-tab td.num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.res-tab .bad { color: var(--verify); font-weight: 700; }
+.asm-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0; font-size: 13px; }
+.asm-tab input[type=number] { width: 9em; }
+.asm-changed { background: var(--accent-soft); }
+.res-time { font-size: 11px; }
+@media print { .res-tabs, .res-settings, .asm-bar { display: none; } }

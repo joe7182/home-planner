@@ -1,0 +1,53 @@
+/* Plot & generator view and File & import view (shared layout pieces: cards, field grid, in-page questions). */
+.hp-site, .hp-file { max-width: 1180px; }
+.hp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px 12px; margin: 0 0 14px; }
+.hp-card h2 { margin-top: 2px; }
+.hp-card h3 { font-size: 15px; margin: 12px 0 4px; }
+.hp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 14px; align-items: start; }
+.hp-fs { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 6px 10px 8px; margin: 0 0 8px; min-width: 0; }
+.hp-fs legend { font-weight: 600; padding: 0 4px; }
+.hp-fs.hp-inner { margin: 6px 0; }
+.hp-field { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 4px 0; }
+.hp-field > span { flex: 1 1 150px; }
+.hp-field input[type=number], .hp-field select { width: 9.5em; max-width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--input-bg); }
+.hp-field input[type=range] { width: 10em; max-width: 100%; }
+.hp-check { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0; cursor: pointer; }
+.hp-check input { margin-top: 4px; flex: none; }
+.hp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0; }
+.hp-row .hp-field { justify-content: flex-start; }
+.hp-row .hp-field > span { flex: 0 1 auto; }
+.hp-block { display: block; font-weight: 600; margin: 6px 0 2px; }
+.hp-src { margin: -2px 0 6px; font-size: 12px; }
+.hp-scroll { overflow-x: auto; max-width: 100%; }
+.hp-table input[type=number] { width: 6em; padding: 2px 5px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.hp-table td, .hp-table th { vertical-align: middle; }
+.hp-table td:nth-child(2) { white-space: nowrap; }
+.hp-table tr.hp-changed td { background: var(--estimate-soft); }
+.hp-badge { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 6px; border-radius: var(--r-chip); border: 1px solid var(--line); color: var(--ink-3); background: var(--surface-2); white-space: nowrap; }
+.hp-badge.hp-estimate { color: var(--estimate); border-color: var(--estimate); background: var(--estimate-soft); }
+.hp-badge.hp-referenced { color: var(--ref); border-color: var(--ref); background: var(--ref-soft); }
+.hp-rules { list-style: none; padding: 0; margin: 4px 0; columns: 2 420px; column-gap: 20px; }
+.hp-rules li { break-inside: avoid; margin: 0 0 4px; font-size: 14px; }
+.hp-rid { font-family: var(--font-code); font-weight: normal; color: var(--ink-3); font-size: 12px; }
+.hp-ask { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: var(--r); padding: 8px 12px; margin: 8px 0; }
+.hp-ask p { margin: 0 0 6px; font-weight: 600; }
+.hp-okbox { border: 1px solid var(--ref); background: var(--ref-soft); border-radius: var(--r-sm); padding: 6px 12px; margin: 8px 0; }
+.hp-warnbox { border: 1px solid var(--estimate); background: var(--estimate-soft); border-radius: var(--r-sm); padding: 6px 12px; margin: 8px 0; }
+.hp-badbox { border: 1px solid var(--verify); background: var(--verify-soft); border-radius: var(--r-sm); padding: 6px 12px; margin: 8px 0; }
+.hp-okbox p, .hp-warnbox p, .hp-badbox p { margin: 4px 0; }
+.hp-warnbox ul, .hp-badbox ul { margin: 4px 0; padding-inline-start: 20px; }
+.hp-done { font-weight: 600; color: var(--accent); margin: 6px 0; }
+.hp-file textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 6px 8px; font: 13px/1.45 var(--font-code); background: var(--input-bg); }
+.hp-file #file-prompt { font: 14px/1.6 var(--font-ui); background: var(--surface-2); }
+.hp-steps { margin: 4px 0; padding-inline-start: 22px; }
+.hp-json { max-height: 420px; overflow: auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px; font-size: 12px; white-space: pre; text-align: left; }
+.hp-code { padding-inline-start: 20px; } .hp-code code { white-space: pre-wrap; word-break: break-word; }
+.hp-file summary { cursor: pointer; margin: 4px 0; }
+@media (max-width: 700px) {
+  .hp-card { padding: 8px 10px; }
+  .hp-grid { grid-template-columns: 1fr; }
+  .hp-field input[type=number], .hp-field select { width: 8.5em; }
+  .hp-rules { columns: 1; }
+  .hp-table input[type=number] { width: 4.6em; }
+  .hp-table td, .hp-table th { padding: 3px 5px; }
+}

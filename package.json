@@ -1,0 +1,25 @@
+{
+  "name": "home-planner-v3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "مخطط بيتك v3 — offline house planner for Iraq and the Gulf (plan, climate, quantities, electrical).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/unit/**/*.test.js\" \"tests/worked/**/*.test.js\"",
+    "test:browser": "node --test --test-concurrency=1 \"tests/build/**/*.test.js\"",
+    "test:site": "node scripts/run-site-tests.mjs",
+    "test:generator": "node scripts/run-generator-tests.mjs",
+    "test:all": "npm run build && npm test && npm run test:browser && npm run test:site",
+    "icons": "node scripts/icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "three": "0.128.0"
+  }
+}

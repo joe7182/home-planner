@@ -1,0 +1,15 @@
+/* Amperes tab (Phase 13). */
+.am-answer .res-big { font-size: var(--fs-h2); }
+.am-hours { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; max-width: 520px; margin: 4px 0 8px; direction: ltr; }
+.am-h { min-height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.am-h.on { background: var(--ref-soft); border-color: var(--ref); color: var(--ink); font-weight: 600; }
+.am-chart { margin: 6px 0; }
+.am-chart svg { width: 100%; max-width: 760px; height: auto; display: block; }
+.am-ax { font-size: 11px; fill: var(--ink-2); }
+.am-chart figcaption { font-size: var(--fs-sm); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.am-key { display: inline-flex; align-items: center; gap: 4px; }
+.am-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.am-key i.am-gridmark { height: 4px; background: var(--ref); }
+.am-tiers td:nth-child(2) { min-width: 14em; }
+.am-prices input[type=number] { width: 9em; }
+@media print { .am-set, .am-prices { display: none; } }

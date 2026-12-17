@@ -1,0 +1,17 @@
+/* Sun, Glass & upgrades, Solar PV tabs. */
+.en-pill { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: var(--r-chip); background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.en-pill.en-warn, .en-pill.en-mid { background: var(--estimate-soft); color: var(--estimate); }
+.en-pill.en-high { background: var(--verify-soft); color: var(--verify); }
+.en-pill.en-low { background: var(--ref-soft); color: var(--ref); }
+.en-help { border: 1px solid var(--line); border-radius: var(--r); padding: 6px 10px; margin: 12px 0; background: var(--surface); }
+.en-help summary { cursor: pointer; font-weight: 600; }
+.en-box { border-inline-start: 4px solid var(--ref); background: var(--ref-soft); padding: 6px 10px; margin: 6px 0; }
+.res-tab tr.en-current { background: var(--accent-soft); }
+.res-tab tr.en-worse th, .res-tab tr.en-worse td { color: var(--verify); }
+.en-now { margin: 4px 0; padding-inline-start: 18px; font-size: 13px; font-weight: 400; }
+.en-status { font-size: 13px; margin: 6px 0; }
+.en-loads input[type=number] { width: 6.5em; }
+.en-loads input[type=text] { width: 11em; }
+.en-months td.num { padding: 4px 5px; }
+.en-attrib { font-size: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+@media print { .en-pvset { display: none; } }

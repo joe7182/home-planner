@@ -1,0 +1,20 @@
+/* Quantities & cost, Electrical and Plan checks tabs (Phase 3a). */
+.qtb-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 8px 0; font-size: 13px; }
+.qtb-cur { width: 8em; }
+.qtb-price { width: 8.5em; }
+.qtb-items td { vertical-align: middle; }
+.elb-cond { margin: 10px 0; }
+.elb-cond h3 { margin: 2px 0 6px; font-size: 15px; }
+.elb-cond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 14px; }
+.elb-cond-grid input[type=number] { width: 5.5em; }
+.elb-rules { margin: 6px 0; padding-inline-start: 20px; }
+.elb-msgs h3 { margin: 2px 0; font-size: 14px; }
+.elb-msgs ul { margin: 4px 0; padding-inline-start: 20px; }
+.elb-demand { margin: 6px 0 14px; }
+.chb-st { display: inline-block; white-space: nowrap; padding: 0 6px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600; }
+.chb-ok { background: var(--ref-soft); color: var(--ref); }
+.chb-warn { background: var(--estimate-soft); color: var(--estimate); }
+.chb-note { background: var(--surface-2, var(--surface)); color: var(--ink-2); border: 1px solid var(--line); }
+.chb-bad { background: var(--verify-soft); color: var(--verify); }
+.chb-how ul { margin: 4px 0; padding-inline-start: 20px; font-size: 13px; }
+@media (max-width: 600px) { .qtb-price { width: 6.5em; } }

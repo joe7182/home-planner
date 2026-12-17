@@ -1,0 +1,126 @@
+/* App shell and shared pieces (Phase 4b): every colour, radius, size and typeface comes from the tokens in
+   src/ui/theme/tokens.css, so the two skins (D2 «الحوش», D1 «ورقة الرسم») and their light/dark themes share this one
+   stylesheet and one markup. Each UI area keeps its own CSS file next to its code; the build inlines them all. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0; font-family: var(--font-ui); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); margin: 18px 0 6px; font-weight: var(--w-strong); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-bold); }
+a { color: var(--accent); }
+:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: var(--focus-off); }
+.note { color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.bad { color: var(--verify); } code { direction: ltr; unicode-bidi: embed; font-family: var(--font-code); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ltr, .num { direction: ltr; unicode-bidi: isolate; }
+/* numbers: tabular figures everywhere they line up (tables, inputs, traced values); D1 also sets them in DM Mono */
+table, input, .num, .tr-num, .tr-value, .res-big, .res-band, kbd { font-variant-numeric: tabular-nums lining-nums; }
+td.num, .res-big, .res-band, .tr-value, input[type=number] { font-family: var(--font-num); }
+
+/* icons: one set, stroke and caps from the skin */
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: var(--ic-stroke); stroke-linecap: var(--ic-cap); stroke-linejoin: var(--ic-join); vertical-align: middle; }
+
+/* controls */
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--ctl-h-sm); padding: 0 var(--ctl-px); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: var(--surface); color: var(--ink); cursor: pointer; font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; }
+button:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: var(--w-bold); }
+button.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+button.danger { border-color: var(--verify); color: var(--verify); }
+button.danger:hover:not(:disabled) { background: var(--verify-soft); }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ib { width: var(--ctl-h); min-height: var(--ctl-h); padding: 0; border-color: transparent; background: transparent; color: var(--ink-2); }
+.ib:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+.ib-text { width: auto; padding: 0 10px; font-weight: 700; }
+input[type=text], input[type=number], input[type=search], input:not([type]), select, textarea { min-height: var(--ctl-h-sm); padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-input); background: var(--input-bg); color: var(--ink); max-width: 100%; }
+input[type=number] { text-align: left; }
+input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(--accent); }
+input[aria-invalid=true] { border-color: var(--verify); box-shadow: 0 0 0 1px var(--verify); }
+fieldset { border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px 10px; margin: 0 0 10px; min-width: 0; }
+legend { font-weight: var(--w-bold); padding: 0 4px; }
+kbd { font: 11px/1 var(--font-code); border: 1px solid currentColor; border-radius: 3px; padding: 1px 3px; opacity: .75; }
+details > summary { cursor: pointer; }
+
+/* segmented choice (mode, light/dark) */
+.seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--tab-track); border: 1px solid var(--line); border-radius: var(--r-seg); }
+.seg button, .seg-opt span { min-height: calc(var(--ctl-h-sm) - 6px); padding: 0 12px; border: 0; border-radius: var(--r-seg); background: transparent; color: var(--ink-2); font-size: var(--fs-sm); font-weight: 600; display: inline-flex; align-items: center; cursor: pointer; }
+.seg button[aria-pressed=true], .seg-opt input:checked + span { background: var(--ink); color: var(--surface); }
+.seg-opt { position: relative; display: inline-flex; }
+.seg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-opt input:focus-visible + span { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+
+/* top bar: one row; D2 floats its parts on the bar, D1 lays them out as title-block cells (--top-sep) */
+.topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: stretch; gap: 0; min-height: var(--top-h); background: var(--surface); border-bottom: 1px solid var(--line-strong); }
+.tb-cell { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-inline-start: var(--top-sep); min-width: 0; }
+.tb-cell:first-child { border-inline-start: 0; }
+.tb-brand { gap: 10px; padding-inline-end: 16px; flex: none; }
+.tb-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); flex: none; }
+:root[data-skin='d1'] .tb-mark { width: 28px; height: 28px; background: var(--ink); color: var(--surface); }
+.tb-name { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brand { margin: 0; font-size: 17px; font-weight: var(--w-strong); white-space: nowrap; }
+.tb-sub { font-size: var(--fs-cap); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch; }
+.ver { font-size: var(--fs-cap); color: var(--ink-3); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0 5px; line-height: 18px; }
+.tabs { display: flex; gap: 2px; flex: none; }
+.tabs [role=tab] { min-height: calc(var(--ctl-h) - 6px); border: 0; border-radius: var(--r-seg); background: transparent; color: var(--ink-2); font-weight: 600; padding: 0 14px; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
+.tabs [role=tab]:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); border: 0; }
+.tabs [aria-selected=true], .tabs [aria-selected=true]:hover:not(:disabled) { background: var(--tab-on-bg); color: var(--ink); font-weight: var(--w-strong); box-shadow: var(--tab-on-shadow), inset 0 -2px 0 var(--tab-on-line); }
+.tabs { background: var(--tab-track); border-radius: var(--r-seg); padding: 3px; margin: 8px 0; }
+:root[data-skin='d1'] .tabs { margin: 0; padding: 0; }
+:root[data-skin='d1'] .tabs [role=tab] { border-radius: 0; min-height: 100%; }
+.tb-status { flex: 1 1 0; justify-content: flex-start; }
+.tb-status .tb-st { display: flex; flex-direction: column; line-height: 1.25; font-size: var(--fs-sm); min-width: 0; }
+.tb-status .tb-st > * { white-space: nowrap; overflow: hidden; }
+.tb-status small { font-size: var(--fs-cap); color: var(--ink-3); }
+.tb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.tb-status.is-dirty .tb-dot { background: var(--estimate); }
+.status .dirty { color: var(--ink); font-weight: 600; } .status .clean { color: var(--ink-2); }
+.tb-file, .tb-prefs { position: relative; flex: none; } /* their buttons never shrink: the status text gives way (it ends in …) */
+#btn-save { min-height: var(--ctl-h); padding: 0 16px; white-space: nowrap; flex: none; }
+.look-pop { position: absolute; top: calc(100% + 6px); inset-inline-end: 8px; width: min(340px, calc(100vw - 16px)); z-index: 70; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 12px; }
+.look-pop[hidden] { display: none; }
+.look-pop fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.look-pop legend { padding: 0; margin-bottom: 6px; font-size: var(--fs-sm); color: var(--ink-2); }
+.look-opt { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 6px; cursor: pointer; }
+.look-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.look-opt span { display: flex; flex-direction: column; } .look-opt small { color: var(--ink-3); font-size: var(--fs-cap); line-height: var(--lh-cap); }
+.look-opt input { margin-top: 5px; }
+
+main { padding: var(--pane-gap) 16px 16px; }
+:root[data-skin='d1'] main { padding: 12px 14px; }
+.view[hidden] { display: none; }
+.app-ask { max-width: 760px; margin: 0 auto; padding: 0 12px; }
+.app-ask:empty { display: none; }
+.toast { position: fixed; inset-inline-start: 50%; bottom: 44px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 8px 14px; border-radius: var(--r); max-width: min(90vw, 640px); z-index: 80; box-shadow: var(--shadow); }
+[dir=rtl] .toast { transform: translateX(50%); } .toast.bad { background: var(--verify); color: var(--surface); }
+.foot { padding: 8px 16px 16px; font-size: var(--fs-cap); color: var(--ink-3); }
+
+/* tables */
+table { border-collapse: collapse; margin: 6px 0 14px; background: var(--surface); }
+th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: start; }
+th { background: var(--surface-2); font-weight: 600; }
+
+/* status chips: a symbol and a word, never colour alone (trace marks are in trace.css) */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: var(--r-chip); font-size: var(--fs-cap); font-weight: 700; line-height: 20px; white-space: nowrap; background: var(--rule-soft); color: var(--rule); }
+
+/* when its cells do not fit the window (measured in app.js: tb-wrap; below 1100 px always) the top bar wraps, the
+   section tabs go to a row of their own and scroll sideways, and nothing overflows the page */
+.topbar.tb-wrap { flex-wrap: wrap; }
+.topbar.tb-wrap .tabs.tb-cell { order: 9; flex: 1 1 100%; overflow-x: auto; margin: 0 8px 6px; border-inline-start: 0; }
+.topbar.tb-wrap .tb-status { flex: 1 1 0; }
+@media (max-width: 1100px) {
+  .topbar { flex-wrap: wrap; }
+  .tabs.tb-cell { order: 9; flex: 1 1 100%; overflow-x: auto; margin: 0 8px 6px; border-inline-start: 0; }
+  .tb-status { flex: 1 1 0; }
+}
+@media (max-width: 700px) {
+  .tb-cell { padding: 4px 6px; }
+  .tb-status .tb-st small, .ver, .tb-sub { display: none; }
+  /* the label stays in the accessibility tree (visually hidden, not display:none): the button keeps its name */
+  #btn-save span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } #btn-save { width: var(--ctl-h); padding: 0; position: relative; }
+  .tb-file .ib { width: 34px; }
+  main { padding: 10px 8px; }
+}
+@media (max-width: 420px) {
+  .tb-brand .tb-name { display: none; }
+}

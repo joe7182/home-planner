@@ -1,0 +1,120 @@
+/* Design tokens (Phase 4b). Two skins of one design system, each light and dark: the markup is the same, only these
+   values change. D2 «الحوش» (courtyard) is the default and the product identity; D1 «ورقة الرسم» (drafting sheet) is
+   the second skin. <html data-skin="d2|d1" data-theme="light|dark"> is set by src/ui/theme/look.js.
+   Values from the design pass (docs/design/README.md). Every text colour is checked against the backgrounds it is
+   used on, in all four combinations, by tests/unit/contrast.test.js (WCAG 2 ratio ≥ 4.5). Printed sheets do not use
+   these tokens: paper always looks the same (src/ui/print/report-html.js). */
+
+/* ---------- D2 · الحوش: sizes, shapes, type ---------- */
+:root, :root[data-skin='d2'] {
+  --font-ui: 'HP Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-num: 'HP Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-code: Consolas, ui-monospace, 'Segoe UI', Tahoma, monospace;
+  --fs-cap: 12px; --lh-cap: 18px;
+  --fs-sm: 13.5px; --lh-sm: 21px;
+  --fs-body: 15px; --lh-body: 24px;
+  --fs-h3: 17px; --lh-h3: 26px;
+  --fs-h2: 22px; --lh-h2: 32px;
+  --fs-num: 32px; --lh-num: 40px;
+  --w-bold: 700; --w-strong: 800;
+  --r-sm: 8px; --r: 12px; --r-lg: 18px; --r-ctl: 10px; --r-seg: 999px; --r-chip: 999px;
+  --ic-stroke: 1.7; --ic-cap: round; --ic-join: round;
+  --ctl-h: 38px; --ctl-px: 16px; --ctl-h-sm: 32px;
+  --top-h: 64px;
+  --pane-gap: 16px; --pane-pad: 16px; --pane-radius: 18px; --pane-border: 1px solid transparent;
+  --sep: 1px solid var(--line);
+  --focus-w: 2.5px; --focus-off: 3px;
+  --r-btn: 999px; --r-input: 10px; --top-sep: 0 solid transparent;
+  --tab-track: var(--surface-2); --tab-on-bg: var(--surface); --tab-on-line: transparent; --tab-on-shadow: var(--shadow-sm);
+  --card-shadow: var(--shadow-sm); --pane-shadow: var(--shadow); --input-bg: var(--surface-2);
+  --sheet: #FFFFFF; /* the drawing sheet behind the points plan and wall elevations: white in every skin and theme (ink lines) */
+}
+:root[data-skin='d2'][data-theme='light'], :root:not([data-theme]) {
+  color-scheme: light;
+  --bg: #EDE8DF; --surface: #FFFDF8; --surface-2: #F5F1E9; --canvas: #F3EEE5;
+  --line: #E3DCCF; --line-strong: #B8AD9B;
+  --ink: #1E1B16; --ink-2: #4B443A; --ink-3: #6B6255;
+  --accent: #1D6A4D; --accent-ink: #FFFFFF; --accent-soft: #DDEEE4; --accent-line: #8FC2A8;
+  --verify: #B42318; --verify-soft: #FCE8E4; --estimate: #875200; --estimate-soft: #FBEFD9; --ref: #1C5EA3; --ref-soft: #E3EDF9;
+  --rule: #4B443A; --rule-soft: #ECE6DC;
+  --grid-minor: #E8E2D7; --grid-major: #DDD5C7;
+  --wall: #2B2620; --wall-int: #5A5246; --party: #7A4A1E; --fence: #8A8072; --win: #2F6FA8; --win-fill: #E3EDF9;
+  --rm-live: #F4E6CF; --rm-sleep: #E2EBF2; --rm-wet: #D9EDE6; --rm-circ: #ECE6DC; --rm-open: #E0EBD3; --rm-shaft: #F1EEE8;
+  --ground: #E9E6DC; --hatch: #B9AF9F; --street: #E3DCCF; --pick: #B0125B;
+  --shadow: 0 1px 2px rgba(60, 45, 25, .06), 0 10px 30px rgba(60, 45, 25, .12);
+  --shadow-sm: 0 1px 2px rgba(60, 45, 25, .08), 0 3px 8px rgba(60, 45, 25, .06);
+  --scrim: rgba(30, 27, 22, .28);
+}
+:root[data-skin='d2'][data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121310; --surface: #1B1D19; --surface-2: #23261F; --canvas: #151713;
+  --line: #2E322A; --line-strong: #4F5748;
+  --ink: #EDE9E0; --ink-2: #C0B9AB; --ink-3: #A0998B;
+  --accent: #6FCEA2; --accent-ink: #0A1A12; --accent-soft: #19342A; --accent-line: #2F6B52;
+  --verify: #FF9E92; --verify-soft: #3A1915; --estimate: #EAB868; --estimate-soft: #34260F; --ref: #93BDF5; --ref-soft: #16263B;
+  --rule: #C0B9AB; --rule-soft: #2A2D26;
+  --grid-minor: #1C1F1A; --grid-major: #252922;
+  --wall: #E6E1D6; --wall-int: #A59E90; --party: #D9A47A; --fence: #8C877C; --win: #93BDF5; --win-fill: #16263B;
+  --rm-live: #2A251C; --rm-sleep: #1C2530; --rm-wet: #182A25; --rm-circ: #22221F; --rm-open: #1C2618; --rm-shaft: #1A1B18;
+  --ground: #6B675C; --hatch: #4A5044; --street: #2E322A; --pick: #FF7FB5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 3px 8px rgba(0, 0, 0, .3);
+  --scrim: rgba(0, 0, 0, .5);
+}
+
+/* ---------- D1 · ورقة الرسم: sizes, shapes, type ---------- */
+:root[data-skin='d1'] {
+  --font-ui: 'HP Mono Num', 'Dubai', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-num: 'HP Mono', 'Dubai', 'Segoe UI', Tahoma, sans-serif;   /* Arabic letters next to numbers: a text face, never a monospaced one */
+  --font-code: 'HP Mono', Consolas, 'Segoe UI', Tahoma, monospace;
+  --fs-cap: 12px; --lh-cap: 16px;
+  --fs-sm: 13px; --lh-sm: 20px;
+  --fs-body: 14px; --lh-body: 22px;
+  --fs-h3: 16px; --lh-h3: 24px;
+  --fs-h2: 20px; --lh-h2: 28px;
+  --fs-num: 28px; --lh-num: 34px;
+  --w-bold: 700; --w-strong: 700;
+  --r-sm: 2px; --r: 2px; --r-lg: 3px; --r-ctl: 2px; --r-seg: 2px; --r-chip: 2px;
+  --ic-stroke: 1.5; --ic-cap: square; --ic-join: miter;
+  --ctl-h: 32px; --ctl-px: 12px; --ctl-h-sm: 28px;
+  --top-h: 56px;
+  --pane-gap: 0px; --pane-pad: 12px; --pane-radius: 0px; --pane-border: 1px solid var(--line-strong);
+  --sep: 1px solid var(--line);
+  --focus-w: 2px; --focus-off: 2px;
+  --r-btn: 2px; --r-input: 2px; --top-sep: 1px solid var(--line);
+  --tab-track: transparent; --tab-on-bg: transparent; --tab-on-line: var(--accent); --tab-on-shadow: 0 0 0 transparent;
+  --card-shadow: none; --pane-shadow: none; --input-bg: var(--surface);
+  --sheet: #FFFFFF;
+}
+:root[data-skin='d1'][data-theme='light'] {
+  color-scheme: light;
+  --bg: #E8EBEE; --surface: #FAFAF8; --surface-2: #F0F2F4; --canvas: #FCFCFA;
+  --line: #CDD3D9; --line-strong: #8E98A2;
+  --ink: #141C24; --ink-2: #3D4955; --ink-3: #56616D;
+  --accent: #0F5E86; --accent-ink: #FFFFFF; --accent-soft: #E2EDF3; --accent-line: #7FAAC2;
+  --verify: #B3261E; --verify-soft: #FBE9E7; --estimate: #8A5300; --estimate-soft: #FAF0DC; --ref: #1E6B3C; --ref-soft: #E3F1E7;
+  --rule: #3D4955; --rule-soft: #ECEEF0;
+  --grid-minor: #E8EBEE; --grid-major: #D6DBE0;
+  --wall: #18212A; --wall-int: #3B4652; --party: #6B3A12; --fence: #6B7480; --win: #0F5E86; --win-fill: #E2EDF3;
+  --rm-live: #F6F2E9; --rm-sleep: #EDF2F6; --rm-wet: #E9F2F1; --rm-circ: #F1F1EF; --rm-open: #EDF3E8; --rm-shaft: #F4F6F8;
+  --ground: #E9ECEF; --hatch: #A9B2BB; --street: #DDE2E7; --pick: #A3124F;
+  --shadow: 0 1px 0 rgba(20, 28, 36, .06), 0 6px 18px rgba(20, 28, 36, .10);
+  --shadow-sm: none;
+  --scrim: rgba(20, 28, 36, .28);
+}
+:root[data-skin='d1'][data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0A0E12; --surface: #11171D; --surface-2: #171F27; --canvas: #0E1318;
+  --line: #26313B; --line-strong: #4A5866;
+  --ink: #E3E8ED; --ink-2: #AEB8C2; --ink-3: #93A0AC;
+  --accent: #5DB2DE; --accent-ink: #061219; --accent-soft: #10293A; --accent-line: #2D6A8C;
+  --verify: #FF8F85; --verify-soft: #3A1714; --estimate: #E8B35A; --estimate-soft: #33240C; --ref: #72D09A; --ref-soft: #102A1B;
+  --rule: #AEB8C2; --rule-soft: #1B232C;
+  --grid-minor: #151C23; --grid-major: #1E2730;
+  --wall: #D9E0E7; --wall-int: #9AA6B2; --party: #D0A07C; --fence: #7D8996; --win: #5DB2DE; --win-fill: #10293A;
+  --rm-live: #1A1D1E; --rm-sleep: #141C24; --rm-wet: #12201F; --rm-circ: #171A1D; --rm-open: #141D15; --rm-shaft: #11161B;
+  --ground: #5A6470; --hatch: #3A4652; --street: #1E2730; --pick: #FF7FB5;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
+  --shadow-sm: none;
+  --scrim: rgba(0, 0, 0, .5);
+}
